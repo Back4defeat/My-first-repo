@@ -155,10 +155,3 @@ print("type 'help' for a list of commands")
 while App:
     m_input()
     
-#methods={
-    
-    #}
-    #name=str(input("what is your name?"))
-    #print(f"welcome {name} to your todo-list")
-    #input=input("type 'help' for help")  
-    
