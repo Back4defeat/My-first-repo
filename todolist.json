@@ -9,10 +9,6 @@
     },
     "3": {
         "state": "not completed",
-        "content": "help"
+        "content": "test"
     },
-    "4": {
-        "state": "not completed",
-        "content": "maximus platipus"
-    }
 }
