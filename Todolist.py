@@ -5,6 +5,7 @@ id_count=0
 info_dict={
 
 }
+bin=[]
 
 
 def export(Name="todolist"):
@@ -39,7 +40,7 @@ def m_input():
             methods[command][0](*u_method)
         except TypeError:
             print(f"Missing Argument for {command}, type 'help' for commands")
-    except ValueError:
+    except KeyError:
         print("Command not found, type 'help' for list of commands")
     return
 
@@ -67,7 +68,7 @@ def add(item=None):
         print("None was given")
         return
     global id_count
-    id_count+=1
+    id_count=(max(info_dict, default=0)+1)
     info_dict.update({id_count: {"state": "not completed", "content": str(item).strip()}})
     
 
@@ -146,6 +147,9 @@ def view(type="list"):
         else:
             print("Not a valid state, type 'help' for valid states")
 
+def view_bin():
+    print(bin)
+
 def help():
     print("Valid states are: 'not completed','pending','completed'")
     print("'*' means an argument is optional")
@@ -168,7 +172,8 @@ methods={
     "help":[help,0,"help: gives a list of valid commands"],
     "exit":[exit,0,"exit: stops the application"],
     "export":[export,1,"export [*name]: export your todolist as a json"],
-    "load":[load,1,"load [filename]: Load in a saved Json file"]
+    "load":[load,1,"load [filename]: Load in a saved Json file"],
+    "view_bin":[view_bin,0,"view bin: view bin content"]
 }
 
 print("type 'help' for a list of commands")
