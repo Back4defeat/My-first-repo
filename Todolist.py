@@ -1,9 +1,26 @@
+import json
 global App
 App=True
 id_count=0
 info_dict={
 
 }
+
+
+def export(Name="todolist"):
+    with open(f"{Name}.json","w") as file:
+        json.dump(info_dict,file,indent=4)
+
+def load(filename):
+    with open(filename,"r") as file:
+        temp_dict=json.load(file)
+        for x in temp_dict:
+            info_dict[int(x)]=temp_dict[x]
+        else:
+            print(info_dict)
+        
+            
+        
 
 
 def m_input():
@@ -22,7 +39,7 @@ def m_input():
             methods[command][0](*u_method)
         except TypeError:
             print(f"Missing Argument for {command}, type 'help' for commands")
-    except KeyError:
+    except ValueError:
         print("Command not found, type 'help' for list of commands")
     return
 
@@ -131,6 +148,7 @@ def view(type="list"):
 
 def help():
     print("Valid states are: 'not completed','pending','completed'")
+    print("'*' means an argument is optional")
     for x in methods:
         try:
             print(methods[x][2])
@@ -146,9 +164,11 @@ methods={
     "update":[update,2,"update [ID][item]: update the content of an ID, state is by default not completed"],
     "update_state":[update_state,2,"update_state [ID][state]: update an ID's state to one of the three valid states"],
     "delete":[delete,1,"delete [ID]: delete a specific ID"],
-    "view":[view,1,"view [state]: view list or only certain states"],
+    "view":[view,1,"view [*state]: view list or only certain states"],
     "help":[help,0,"help: gives a list of valid commands"],
-    "exit":[exit,0,"exit: stops the application"]
+    "exit":[exit,0,"exit: stops the application"],
+    "export":[export,1,"export [*name]: export your todolist as a json"],
+    "load":[load,1,"load [filename]: Load in a saved Json file"]
 }
 
 print("type 'help' for a list of commands")
