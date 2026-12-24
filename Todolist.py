@@ -18,6 +18,8 @@ def load(filename):
         for x in temp_dict:
             info_dict[int(x)]=temp_dict[x]
         else:
+            global id_count
+            id_count=(max(info_dict, default=0))
             print(info_dict)
         
             
@@ -68,7 +70,7 @@ def add(item=None):
         print("None was given")
         return
     global id_count
-    id_count=(max(info_dict, default=0)+1)
+    id_count+=1
     info_dict.update({id_count: {"state": "not completed", "content": str(item).strip()}})
     
 
@@ -172,8 +174,8 @@ methods={
     "help":[help,0,"help: gives a list of valid commands"],
     "exit":[exit,0,"exit: stops the application"],
     "export":[export,1,"export [*name]: export your todolist as a json"],
-    "load":[load,1,"load [filename]: Load in a saved Json file"],
-    "view_bin":[view_bin,0,"view bin: view bin content"]
+    "load":[load,1,"load [filename]: Load in a saved Json file"]
+    #"view_bin":[view_bin,0,"view bin: view bin content"]
 }
 
 print("type 'help' for a list of commands")
