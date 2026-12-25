@@ -30,7 +30,7 @@ def m_input():
     #find the arguments needed
     u_input=input("todo-list ").strip()
     command=u_input.split(maxsplit=1)[0]
-    try:
+    if command in methods:
         args=methods[command][1]
 
         #split the input for the amount of args
@@ -42,7 +42,7 @@ def m_input():
             methods[command][0](*u_method)
         except TypeError:
             print(f"Missing Argument for {command}, type 'help' for commands")
-    except KeyError:
+            
         print("Command not found, type 'help' for list of commands")
     return
 
